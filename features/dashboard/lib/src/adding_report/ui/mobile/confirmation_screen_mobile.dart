@@ -1,6 +1,7 @@
 import 'package:core/utils/url_launcher.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -31,8 +32,8 @@ class ConfirmationScreenMobile extends StatelessWidget {
                 SizedBox(
                   height: width * 0.0125,
                 ),
-                Image.asset(
-                  'assets/icons/aad-logo_black.png',
+                SvgPicture.asset(
+                  'assets/svg/aad-logo-black.svg',
                   height: width * 0.1,
                   width: width * 0.930,
                 ),
