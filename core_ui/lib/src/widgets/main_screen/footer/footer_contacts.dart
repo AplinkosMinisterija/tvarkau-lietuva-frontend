@@ -3,6 +3,7 @@ import 'package:core/utils/url_launcher.dart';
 import 'package:core_ui/src/widgets/main_screen/footer/footer_contacts_left.dart';
 import 'package:core_ui/src/widgets/main_screen/footer/footer_contacts_right.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class FooterContacts extends StatelessWidget {
   const FooterContacts({
@@ -26,7 +27,7 @@ class FooterContacts extends StatelessWidget {
             child: SizedBox(
               width: width * 0.18,
               height: width * 0.0523,
-              child: Image.asset('assets/icons/aad-logo_black.png'),
+              child: SvgPicture.asset('assets/svg/aad-logo-black.svg'),
             ),
           ),
           SizedBox(
