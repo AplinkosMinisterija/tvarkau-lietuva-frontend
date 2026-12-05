@@ -34,6 +34,12 @@ class _HomeLayoutMobileState extends State<HomeLayoutMobile> {
         ScrollController(initialScrollOffset: widget.scrollOffset);
     isMapHover = false;
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      showConsentSnackbar(context, () {
+        _scaffoldMessengerState.hideCurrentSnackBar();
+      }, true);
+    });
   }
 
   @override
@@ -51,11 +57,6 @@ class _HomeLayoutMobileState extends State<HomeLayoutMobile> {
 
   @override
   Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      showConsentSnackbar(context, () {
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      }, true);
-    });
     return NotificationListener<ScrollNotification>(
       onNotification: (scrollNotification) {
         if (scrollNotification is ScrollEndNotification) {

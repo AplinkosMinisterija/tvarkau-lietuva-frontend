@@ -100,8 +100,10 @@ class AadApp extends StatelessWidget {
       routerConfig: _router,
       color: const Color.fromRGBO(57, 97, 84, 1),
       locale: const Locale('lt'),
-      theme: ThemeData.light()
-          .copyWith(primaryColor: const Color.fromRGBO(57, 97, 84, 1)),
+      theme: ThemeData.light().copyWith(
+        primaryColor: const Color.fromRGBO(57, 97, 84, 1),
+        scaffoldBackgroundColor: Colors.white,
+      ),
     );
   }
 }
