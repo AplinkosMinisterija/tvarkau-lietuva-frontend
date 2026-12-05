@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CopyrightSupportTag extends StatelessWidget {
   const CopyrightSupportTag({
@@ -14,34 +12,44 @@ class CopyrightSupportTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    final fontSize =
+        (width * .0125).clamp(isMobile ? 15.0 : 14.0, 22.0).toDouble();
+    final style = TextStyle(
+      color: Colors.black87,
+      fontSize: fontSize,
+      height: 1.35,
+    );
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 18,
+      runSpacing: 6,
       children: [
-        Text(
-          '© ${DateTime.now().year}, Tvarkau Lietuvą',
-          style: GoogleFonts.roboto(
-            fontSize: isMobile ? width * 0.033 : width * 0.01094,
-            fontWeight: FontWeight.w400,
-            color: Colors.black,
-          ),
-        ),
+        Text('© ${DateTime.now().year}, Tvarkau Lietuvą', style: style),
         Row(
-          children: <Widget>[
-            SvgPicture.asset(
-              'assets/svg/heart-flags.svg',
-              width: isMobile ? width * 0.037 : width * 0.014,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ShaderMask(
+              shaderCallback: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xFF0057B7),
+                  Color(0xFF0057B7),
+                  Color(0xFFFFD700),
+                  Color(0xFFFFD700),
+                ],
+                stops: [0, 0.5, 0.5, 1],
+              ).createShader,
+              blendMode: BlendMode.srcIn,
+              child: Icon(Icons.favorite, size: fontSize * 1.45),
             ),
-            SizedBox(width: isMobile ? width * 0.00667 : width * 0.0078),
-            Text(
-              'AAD remia Ukrainą iki pergalės',
-              style: GoogleFonts.roboto(
-                fontSize: isMobile ? width * 0.033 : width * 0.01094,
-                fontWeight: FontWeight.w400,
-                color: Colors.black,
-              ),
-            )
+            const SizedBox(width: 10),
+            Flexible(
+              child: Text('AAD remia Ukrainą iki pergalės', style: style),
+            ),
           ],
-        )
+        ),
       ],
     );
   }

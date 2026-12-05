@@ -1,64 +1,45 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/material.dart';
+
+import 'footer_link.dart';
 
 class FooterDescription extends StatelessWidget {
   const FooterDescription({
     super.key,
     required this.width,
     required this.isMobile,
+    this.onErrorReportPress,
   });
 
   final double width;
   final bool isMobile;
+  final VoidCallback? onErrorReportPress;
 
   @override
   Widget build(BuildContext context) {
-    return SelectionArea(
-      child: isMobile
-          ? Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: getDescriptionWidgets(width, isMobile),
-            )
-          : Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: getDescriptionWidgets(width, isMobile),
-            ),
+    final bodySize = (width * .0134).clamp(16.0, 24.0).toDouble();
+    final style =
+        TextStyle(fontSize: bodySize, height: 1.35, color: Colors.black87);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+            header: true,
+            child: Text('Apie „Tvarkau Lietuvą“', style: footerHeading(width))),
+        SizedBox(height: bodySize * .55),
+        Text(
+            'Žemėlapyje galite pažymėti atliekomis užterštą vietą ir stebėti savo pranešimo eigą.',
+            style: style),
+        if (onErrorReportPress != null) ...[
+          SizedBox(height: isMobile ? 4 : bodySize * .6),
+          FooterLink(
+              label: 'Pranešti apie sistemos klaidą',
+              isLink: false,
+              fontSize: bodySize,
+              onTap: onErrorReportPress!),
+        ],
+        SizedBox(height: isMobile ? 4 : bodySize * .6),
+        Text('v1.0.1', style: style),
+      ],
     );
-  }
-
-  List<Widget> getDescriptionWidgets(double width, bool isMobile) {
-    return [
-      SizedBox(
-        width: isMobile ? width * 0.8889 : width * 0.5133,
-        height: isMobile ? width * 0.3333 : width * 0.0797,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'tvarkaulietuva.lt',
-              textAlign: TextAlign.left,
-              style: GoogleFonts.roboto(
-                fontSize: isMobile ? width * 0.03889 : width * 0.01093,
-                fontWeight: FontWeight.w700,
-                color: const Color.fromRGBO(28, 63, 58, 1),
-              ),
-            ),
-            SizedBox(height: isMobile ? width * 0.01944 : width * 0.00468),
-            Text(
-              'Tai bandomoji sistemos versija, skirta viešinti visus Aplinkos apsaugos departamentui žinomas ir potencialiai nelegalias atliekų susidarymo vietas. Sistemoje suteikiama galimybė visuomenei pranešti apie dar neužfiksuotas vietas, bei sekti jų nagrinėjimo situaciją.',
-              textAlign: TextAlign.left,
-              style: GoogleFonts.roboto(
-                fontSize: isMobile ? width * 0.0333 : width * 0.009375,
-                fontWeight: FontWeight.w400,
-                color: const Color.fromRGBO(0, 0, 0, 1),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ];
   }
 }

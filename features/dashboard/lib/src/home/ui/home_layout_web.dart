@@ -35,6 +35,12 @@ class _HomeLayoutWebState extends State<HomeLayoutWeb> {
         ScrollController(initialScrollOffset: widget.scrollOffset);
     isMapHover = false;
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      showConsentSnackbar(context, () {
+        _scaffoldMessengerState.hideCurrentSnackBar();
+      }, false);
+    });
   }
 
   @override
@@ -51,11 +57,7 @@ class _HomeLayoutWebState extends State<HomeLayoutWeb> {
 
   @override
   Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      showConsentSnackbar(context, () {
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      }, false);
-    });
+    final contentInset = widget.width * 0.078125;
     return NotificationListener<ScrollNotification>(
       onNotification: (scrollNotification) {
         if (scrollNotification is ScrollEndNotification) {
@@ -75,9 +77,11 @@ class _HomeLayoutWebState extends State<HomeLayoutWeb> {
             Column(
               children: <Widget>[
                 Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: widget.width * 0.078125,
-                    vertical: widget.width * 0.03125,
+                  padding: EdgeInsets.fromLTRB(
+                    contentInset,
+                    widget.width * 0.03125,
+                    contentInset,
+                    26,
                   ),
                   child: Column(
                     children: [
@@ -112,24 +116,13 @@ class _HomeLayoutWebState extends State<HomeLayoutWeb> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsets.symmetric(
-                      horizontal: widget.width * 0.05,
-                      vertical: widget.width * 0.02),
-                  child: Column(
-                    children: [
-                      const Divider(
-                        height: 1,
-                        color: Color.fromRGBO(10, 51, 40, 0.1),
-                      ),
-                      SizedBox(height: widget.width * 0.0343),
-                      Footer(
-                        width: widget.width,
-                        isMobile: false,
-                        onErrorReportPress: () {
-                          context.goNamed('error_report');
-                        },
-                      ),
-                    ],
+                  padding: EdgeInsets.symmetric(horizontal: contentInset - 16),
+                  child: Footer(
+                    width: widget.width,
+                    isMobile: false,
+                    onErrorReportPress: () {
+                      context.goNamed('error_report');
+                    },
                   ),
                 )
               ],
